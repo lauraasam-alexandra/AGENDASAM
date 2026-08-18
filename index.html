@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agenda Harian Samantha</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <nav class="rail">
+    <div class="rail-brand">📘</div>
+    <button class="tab-btn active" data-tab="jadwal" style="--tab-color:var(--teal)">Jadwal</button>
+    <button class="tab-btn" data-tab="tugas" style="--tab-color:var(--amber)">Tugas</button>
+    <button class="tab-btn" data-tab="todo" style="--tab-color:var(--coral)">To‑Do</button>
+    <button class="tab-btn" data-tab="kalender" style="--tab-color:var(--violet)">Kalender</button>
+  </nav>
+
+  <main class="content">
+    <div class="content-inner">
+      <header class="topbar">
+        <div class="today-date" id="todayDate">—</div>
+        <div class="today-time" id="todayTime">--:--:--</div>
+      </header>
+
+      <!-- ===== TAB: JADWAL ===== -->
+      <section id="tab-jadwal" class="tab-panel active">
+        <div class="banner">
+          <div class="banner-label">Besok</div>
+          <div class="banner-title" id="besokTitle">—</div>
+          <ul class="banner-list" id="besokList"></ul>
+        </div>
+
+        <h2 class="section-title">Jadwal mingguan</h2>
+        <p class="subtext">Pilih hari untuk melihat atau menambah kegiatan per jam. Titik kuning menandai besok.</p>
+        <div class="day-row" id="dayRow"></div>
+
+        <div class="card">
+          <div class="form-row" id="jadwalForm">
+            <div class="field"><label>Jam mulai</label><input type="time" id="jadwalMulai" value="07:00"></div>
+            <div class="field"><label>Jam selesai</label><input type="time" id="jadwalSelesai" value="08:00"></div>
+            <div class="field" style="flex:1; min-width:160px;"><label>Kegiatan / Mapel</label><input type="text" id="jadwalKegiatan" placeholder="cth. Matematika"></div>
+            <button class="btn" onclick="addJadwal()">+ Tambah</button>
+          </div>
+        </div>
+
+        <ul class="list" id="jadwalList"></ul>
+      </section>
+
+      <!-- ===== TAB: TUGAS ===== -->
+      <section id="tab-tugas" class="tab-panel">
+        <h2 class="section-title">Tugas per mata pelajaran</h2>
+        <p class="subtext">Buat mata pelajaran lalu tambahkan tugasnya. Deadline bersifat opsional.</p>
+
+        <div class="card">
+          <div class="form-row">
+            <div class="field" style="flex:1; min-width:160px;"><label>Mata pelajaran baru</label><input type="text" id="subjectInput" placeholder="cth. Fisika"></div>
+            <button class="btn secondary" onclick="addSubject()">+ Mapel</button>
+          </div>
+        </div>
+
+        <div class="chip-row" id="subjectChips"></div>
+
+        <div class="card" id="tugasFormCard" style="display:none;">
+          <div class="form-row">
+            <div class="field" style="flex:1; min-width:160px;"><label>Judul tugas</label><input type="text" id="tugasJudul" placeholder="cth. Latihan Bab 3"></div>
+            <div class="field"><label>Tgl deadline (opsional)</label><input type="date" id="tugasTgl"></div>
+            <div class="field"><label>Jam (opsional)</label><input type="time" id="tugasJam"></div>
+            <button class="btn" onclick="addTugas()">+ Tambah</button>
+          </div>
+        </div>
+
+        <ul class="list" id="tugasList"></ul>
+      </section>
+
+      <!-- ===== TAB: TODO ===== -->
+      <section id="tab-todo" class="tab-panel">
+        <h2 class="section-title">To‑do list</h2>
+        <p class="subtext">Semua yang perlu dikerjakan, diurutkan dari deadline terdekat.</p>
+
+        <div class="card">
+          <div class="form-row">
+            <div class="field" style="flex:1; min-width:160px;"><label>Judul</label><input type="text" id="todoJudul" placeholder="cth. Bawa buku gambar"></div>
+            <div class="field"><label>Tanggal</label><input type="date" id="todoTgl"></div>
+            <div class="field"><label>Jam</label><input type="time" id="todoJam" value="23:59"></div>
+            <button class="btn" onclick="addTodo()">+ Tambah</button>
+          </div>
+        </div>
+
+        <ul class="list" id="todoList"></ul>
+      </section>
+
+      <!-- ===== TAB: KALENDER ===== -->
+      <section id="tab-kalender" class="tab-panel">
+        <h2 class="section-title">Kalender</h2>
+        <div class="cal-header">
+          <div class="cal-title" id="calTitle">—</div>
+          <div class="cal-nav">
+            <button onclick="shiftMonth(-1)">‹</button>
+            <button onclick="shiftMonth(1)">›</button>
+          </div>
+        </div>
+        <div class="cal-weekdays">
+          <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+
+        <div class="cal-detail">
+          <div class="cal-detail-title" id="calDetailTitle">Pilih tanggal untuk melihat detail</div>
+          <ul class="list" id="calDetailList"></ul>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
